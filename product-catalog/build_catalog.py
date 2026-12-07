@@ -165,8 +165,7 @@ header {
 #count {
   font-size:13px; font-weight:600; color:var(--point);
   font-variant-numeric:tabular-nums;
-  background:var(--point-soft); border-radius:999px;
-  padding:8px 14px; white-space:nowrap; flex-shrink:0;
+  white-space:nowrap; flex-shrink:0;
 }
 
 /* ── Main ─────────────────────────────── */
@@ -175,17 +174,10 @@ main { max-width:1440px; margin:0 auto; padding:22px 20px 40px; }
 .cat-group { margin-top:38px; }
 .cat-group:first-child { margin-top:10px; }
 .cat-head { display:flex; align-items:baseline; gap:11px; margin:0 2px 16px; }
-.cat-head .idx {
-  font-family:var(--mono); font-variant-numeric:tabular-nums;
-  font-size:11px; font-weight:500; color:var(--point);
-  letter-spacing:.06em; flex-shrink:0;
-  padding-bottom:1px; border-bottom:2px solid var(--point);
-}
 .cat-head .root { font-size:17px; font-weight:800; letter-spacing:-.03em; color:var(--ink); }
 .cat-head .chev { color:var(--faint); font-size:13px; }
 .cat-head .sub {
   font-size:12.5px; font-weight:600; color:var(--point);
-  background:var(--point-soft); border-radius:999px; padding:4px 11px;
   align-self:center;
 }
 .cat-head .rule { flex:1; height:1px; background:var(--line); align-self:center; }
@@ -223,10 +215,8 @@ main { max-width:1440px; margin:0 auto; padding:22px 20px 40px; }
   font-size:12px; font-weight:600; color:var(--point);
   transition:background .15s var(--ease);
 }
-.feebtn .ar { font-family:var(--mono); color:var(--faint); transition:transform .15s var(--ease), color .15s; }
 @media (hover:hover) {
   .feebtn:hover { background:var(--point-soft); }
-  .feebtn:hover .ar { transform:translateX(2px); color:var(--point); }
 }
 
 .thumb {
@@ -251,7 +241,7 @@ main { max-width:1440px; margin:0 auto; padding:22px 20px 40px; }
 .info { padding:13px 14px 15px; flex:1; display:flex; flex-direction:column; gap:5px; }
 .model {
   font-size:10.5px; font-weight:600; letter-spacing:.02em;
-  color:var(--faint); text-transform:uppercase; word-break:break-all;
+  color:var(--faint); word-break:break-all;
 }
 .pname {
   font-size:13.5px; font-weight:500; line-height:1.4; color:var(--ink);
@@ -281,7 +271,6 @@ main { max-width:1440px; margin:0 auto; padding:22px 20px 40px; }
   margin-top:6px; display:inline-flex; align-items:center; gap:5px;
   font-size:11.5px; font-weight:600; color:var(--point);
   font-variant-numeric:tabular-nums;
-  background:var(--point-soft); border-radius:7px; padding:3px 8px;
 }
 .p2 .lab { font-weight:700; opacity:.85; }
 
@@ -374,15 +363,14 @@ footer .date { font-family:var(--mono); font-variant-numeric:tabular-nums; white
   .ment { font-size:11px; gap:6px; padding:5px 8px 5px 7px; }
   .prices { margin-top:6px; padding-top:8px; }
   .p1 { font-size:15.5px; }
-  .p2 { font-size:11px; padding:3px 7px; }
+  .p2 { font-size:11px; }
   .cat-group { margin-top:26px; }
   .cat-head { gap:8px; margin:0 0 12px; flex-wrap:nowrap; }
   .cat-head .rule { display:none; }
-  .cat-head .idx { font-size:10px; }
   .cat-head .cnt { display:none; }
   .cat-head .root { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .cat-head .chev { flex-shrink:0; }
-  .cat-head .sub { flex-shrink:0; white-space:nowrap; font-size:11.5px; padding:3px 9px; }
+  .cat-head .sub { flex-shrink:0; white-space:nowrap; font-size:11.5px; }
   .more-wrap { margin:24px 2px 4px; }
   .more { width:100%; justify-content:center; padding:14px 20px; }
   .empty { padding:60px 16px; }
@@ -486,7 +474,7 @@ function card(p, ci) {
     ? `<div class="ment">${MENT_ICON}<span class="txt">${esc(p.ment)}</span></div>` : '';
   const stagger = ci < 20 ? ci : 0; // 그리드당 앞 20개만 스태거, 이후 즉시
   const feeBtn = SHOW_FEE && p.model
-    ? `<a class="feebtn" href="../index.html?q=${encodeURIComponent(p.model.split('/')[0])}" target="_blank" rel="noopener"><span>수수료 확인</span><span class="ar">→</span></a>` : '';
+    ? `<a class="feebtn" href="../index.html?q=${encodeURIComponent(p.model.split('/')[0])}" target="_blank" rel="noopener"><span>수수료 확인</span></a>` : '';
   return `<div class="card${p.ment ? ' has-ment' : ''}" style="--i:${stagger}"><a class="plink" href="${VIEW_BASE}${esc(p.goodscode)}" target="_blank" rel="noopener">
     <div class="thumb${p.image ? ' sk' : ''}">${img}</div>
     <div class="info">
@@ -519,7 +507,6 @@ function render(reset) {
       if (lastKey) html += '</div></section>';
       gi++; ci = 0;
       html += `<section class="cat-group"><div class="cat-head">`
-        + `<span class="idx">${String(gi).padStart(2,'0')}</span>`
         + `<span class="root">${esc(p._root)}</span>`
         + `<span class="chev">›</span>`
         + `<span class="sub">${esc(p._sub)}</span>`
